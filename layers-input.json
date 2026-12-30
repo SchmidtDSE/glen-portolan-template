@@ -127,13 +127,11 @@
         }
     ],
     "sidebar": {
-        "enabled": true,
-        "title": "St. Louis open data",
-        "chat_title": "Chat"
+        "title": "St. Louis open data"
     },
     "plugins": [
         {
-            "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v4.6.0/core/plugins/mcp.js",
+            "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.20.0/core/plugins/mcp.js",
             "options": {
                 "servers": [
                     {
@@ -146,7 +144,7 @@
             }
         },
         {
-            "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v4.6.0/core/plugins/downloads.js",
+            "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.20.0/core/plugins/downloads.js",
             "options": {
                 "max_rows": 100000
             }
