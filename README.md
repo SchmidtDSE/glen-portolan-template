@@ -25,13 +25,13 @@ The `plugins` entry in `layers-input.json` loads glen core's MCP plugin with one
 
 ```json
 "plugins": [{
-    "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v4.6.0/core/plugins/mcp.js",
+    "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.20.0/core/plugins/mcp.js",
     "options": { "servers": [{
         "worker": "plugins/geo-query-worker.js",
         "include": ["query"]
     }] }
 }, {
-    "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v4.6.0/core/plugins/downloads.js",
+    "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.20.0/core/plugins/downloads.js",
     "options": { "max_rows": 100000 }
 }]
 ```
@@ -48,7 +48,7 @@ By default the SQL can read any `s3://` path and https URLs on source.coop and N
 }
 ```
 
-The [glen core README](https://github.com/SchmidtDSE/glen/blob/v4.6.0/core/README.md) and geo-query-wasm's [README](https://github.com/SchmidtDSE/geo-query-wasm#using-geo-query-wasm-from-an-app) list the other options.
+The [glen core README](https://github.com/SchmidtDSE/glen/blob/v5.20.0/core/README.md) and geo-query-wasm's [README](https://github.com/SchmidtDSE/geo-query-wasm#using-geo-query-wasm-from-an-app) list the other options.
 
 ## Quick start
 
@@ -119,7 +119,7 @@ Open http://localhost:8000 and enter an OpenRouter key under the settings button
 
 ## Models and keys
 
-The chat sends requests from the browser to OpenRouter with the key the visitor enters; the key stays in that browser's local storage. `llm.models` sets the models offered, and the first is the default. The list in this template holds low-cost models that call tools reliably and that OpenRouter serves through at least one zero-data-retention provider:
+The chat sends requests from the browser to OpenRouter with the key the visitor enters; the key stays in that browser's local storage. The visitor may name any model there; left empty, glen picks its default for OpenRouter. `llm.models` only adds suggestions to that field. The list in this template holds low-cost models that call tools reliably and that OpenRouter serves through at least one zero-data-retention provider:
 
 | Model | OpenRouter id |
 |---|---|
@@ -132,11 +132,11 @@ OpenRouter applies zero data retention only when the account requires it, under 
 
 ## GLEN version
 
-`index.html` loads glen core from jsDelivr, pinned to a release of `SchmidtDSE/glen`, currently `v4.6.0`. Every `cdn.jsdelivr.net/gh/SchmidtDSE/glen@` URL in `index.html` and `layers-input.json` names the same tag, and they change together. [AGENTS.md](AGENTS.md) describes how to move the pin.
+`index.html` loads glen core from jsDelivr, pinned to a release of `SchmidtDSE/glen`, currently `v5.20.0`. Every `cdn.jsdelivr.net/gh/SchmidtDSE/glen@` URL in `index.html` and `layers-input.json` names the same tag, and they change together. [AGENTS.md](AGENTS.md) describes how to move the pin.
 
 ## More resources
 
-- [glen core](https://github.com/SchmidtDSE/glen/blob/v4.6.0/core/README.md): how the app reads Portolan catalogs, its plugins and its limitations
+- [glen core](https://github.com/SchmidtDSE/glen/blob/v5.20.0/core/README.md): how the app reads Portolan catalogs, its plugins and its limitations
 - [Portolan specification](https://github.com/portolan-sdi/portolan-spec) and [Portolan CLI](https://cli.portolan-sdi.org/), for publishing a catalog of your own
 - [geo-query-wasm](https://github.com/SchmidtDSE/geo-query-wasm): geo-query's MCP server in a Web Worker, which the plugin starts
 - [glen-template](https://github.com/SchmidtDSE/glen-template): the full GLEN app with SQL over MCP

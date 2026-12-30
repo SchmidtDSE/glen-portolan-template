@@ -9,4 +9,4 @@
  *
  * The pin names a release of SchmidtDSE/geo-query-wasm.
  */
-import 'https://cdn.jsdelivr.net/gh/SchmidtDSE/geo-query-wasm@v0.7.0/src/worker.js';
+import 'https://cdn.jsdelivr.net/gh/SchmidtDSE/geo-query-wasm@v0.8.0/src/worker.js';

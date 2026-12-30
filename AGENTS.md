@@ -28,7 +28,7 @@ You edit `layers-input.json`, the `<title>` in `index.html`, the glen pin in `in
 | `titiler_url` | The TiTiler server that draws COG tiles; default `https://titiler.nrp-nautilus.io` |
 | `view` | `{ "center": [lon, lat], "zoom": z }`, with optional `pitch`, `bearing` and `globe`. Without it the map opens on the extent of the data |
 | `default_basemap` | `"natgeo"`, `"satellite"` or `"plain"` |
-| `sidebar` | `{ "enabled": true, "title": "…", "chat_title": "…" }` |
+| `sidebar` | `{ "title": "…" }` |
 | `header` | Optional header band with logos and links; see the [GLEN configuration guide](https://github.com/SchmidtDSE/glen/blob/main/docs/guide/configuration.md) |
 | `links` | Header links. `github` adds a GitHub link; `contact` sets Contact us, an email address or URL, and defaults to `mailto:dse@berkeley.edu`; `data: false` removes the Data page link |
 | `theme` | `"light"`, `"dark"` or `"auto"` |
@@ -84,13 +84,13 @@ The legacy form `["in", "field", "a", "b"]` does nothing in current MapLibre.
 }
 ```
 
-The first model is the default. Keep to models that OpenRouter serves through a zero-data-retention provider; its `GET https://openrouter.ai/api/v1/endpoints/zdr` lists them. Never put an API key in this repository. `config.json` is ignored by git for that reason.
+The visitor names a model in the settings panel, or leaves it empty for glen's default; `models` only adds suggestions there. Keep to models that OpenRouter serves through a zero-data-retention provider; its `GET https://openrouter.ai/api/v1/endpoints/zdr` lists them. Never put an API key in this repository. `config.json` is ignored by git for that reason.
 
 ## SQL with geo-query-wasm
 
 ```json
 "plugins": [{
-    "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v4.6.0/core/plugins/mcp.js",
+    "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.20.0/core/plugins/mcp.js",
     "options": { "servers": [{
         "worker": "plugins/geo-query-worker.js",
         "include": ["query"]
@@ -116,13 +116,13 @@ The second `plugins` entry, glen core's `downloads.js`, puts CSV and GeoJSON but
 glen core's `hex.js` plugin draws H3 hex tiles that geo-query-wasm builds in the browser with `register_hex_tiles`. The template does not load it. To add hex layers, list `register_hex_tiles` and `get_hex_tile_status` in the server's `include`, and add the plugin, with `geo_query_wasm` naming the same release as `plugins/geo-query-worker.js`:
 
 ```json
-{ "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v4.6.0/core/plugins/hex.js",
-  "options": { "geo_query_wasm": "v0.7.0" } }
+{ "url": "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.20.0/core/plugins/hex.js",
+  "options": { "geo_query_wasm": "v0.8.0" } }
 ```
 
-The [GLEN configuration guide](https://github.com/SchmidtDSE/glen/blob/v4.6.0/docs/guide/configuration.md#hex-tile-layers) describes its other options, including hex layers drawn at start.
+The [GLEN configuration guide](https://github.com/SchmidtDSE/glen/blob/v5.20.0/docs/guide/configuration.md#hex-tile-layers) describes its other options, including hex layers drawn at start.
 
-To move the geo-query-wasm pin, change the release tag (or a commit) in `plugins/geo-query-worker.js` and check that jsDelivr serves it, and match `geo_query_wasm` in the hex plugin if the app loads it. The template pins v0.7.0.
+To move the geo-query-wasm pin, change the release tag (or a commit) in `plugins/geo-query-worker.js` and check that jsDelivr serves it, and match `geo_query_wasm` in the hex plugin if the app loads it. The template pins v0.8.0.
 
 ## GLEN pin
 
